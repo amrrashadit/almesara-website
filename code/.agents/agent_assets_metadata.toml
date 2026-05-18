@@ -1,0 +1,37 @@
+uploads = []
+
+[[generated]]
+id = "qf91FsqtS03_K3843XuH_"
+uri = "file://artifacts/masara-website/public/hero-server-room.png"
+type = "image"
+title = "Modern server control room"
+
+[[generated]]
+id = "yedGfH5zurKN4A8a6qU7F"
+uri = "file://artifacts/masara-website/public/icons/security-camera.png"
+type = "image"
+title = "Security camera icon"
+
+[[generated]]
+id = "8AOsT0tt-tepgUwDsXzYA"
+uri = "file://artifacts/masara-website/public/icons/network-server.png"
+type = "image"
+title = "Network server icon"
+
+[[generated]]
+id = "At1eOF3FxEDb-lN_fYHgX"
+uri = "file://artifacts/masara-website/public/icons/fingerprint.png"
+type = "image"
+title = "Fingerprint biometric icon"
+
+[[generated]]
+id = "onxzfCpaiKANHhVdchLno"
+uri = "file://attached_assets/generated_images/generated_image.png"
+type = "image"
+title = "generated_image"
+
+[[outputs]]
+id = "lHnIfUGSMJREd8IwU0CZl"
+uri = "file://masara_export.tar.gz"
+type = "unspecified"
+title = "الكود + قاعدة البيانات — masara_export.tar.gz"

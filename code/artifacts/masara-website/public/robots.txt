@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /api/cv/
+Disallow: /api/uploads/
+
+Sitemap: https://almsara.com/sitemap.xml

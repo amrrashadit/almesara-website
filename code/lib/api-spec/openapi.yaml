@@ -1,0 +1,1039 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification for مؤسسة شبكة المسرة website
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: quotes
+    description: Price quote requests
+  - name: jobs
+    description: Job applications
+  - name: services
+    description: Company services
+  - name: job-types
+    description: Job type catalog management
+  - name: experience-levels
+    description: Experience level catalog management
+  - name: settings
+    description: Site settings management
+  - name: portfolio
+    description: Portfolio / project gallery management
+  - name: clients
+    description: Clients / partners management
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /quotes:
+    post:
+      operationId: submitQuoteRequest
+      tags: [quotes]
+      summary: Submit a price quote request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateQuoteRequest"
+      responses:
+        "201":
+          description: Quote request submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteRequest"
+    get:
+      operationId: listQuoteRequests
+      tags: [quotes]
+      summary: List all quote requests
+      responses:
+        "200":
+          description: List of quote requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/QuoteRequest"
+
+  /quotes/{id}:
+    get:
+      operationId: getQuoteRequest
+      tags: [quotes]
+      summary: Get a specific quote request
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Quote request details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteRequest"
+        "404":
+          description: Not found
+
+  /quotes/{id}/status:
+    put:
+      operationId: updateQuoteStatus
+      tags: [quotes]
+      summary: Update quote request status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStatus"
+      responses:
+        "200":
+          description: Status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteRequest"
+
+  /jobs/{id}/status:
+    put:
+      operationId: updateJobStatus
+      tags: [jobs]
+      summary: Update job application status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStatus"
+      responses:
+        "200":
+          description: Status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobApplication"
+
+  /jobs:
+    post:
+      operationId: submitJobApplication
+      tags: [jobs]
+      summary: Submit a job application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateJobApplication"
+      responses:
+        "201":
+          description: Job application submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobApplication"
+    get:
+      operationId: listJobApplications
+      tags: [jobs]
+      summary: List all job applications
+      responses:
+        "200":
+          description: List of job applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JobApplication"
+
+  /services:
+    get:
+      operationId: listServices
+      tags: [services]
+      summary: List all company services
+      responses:
+        "200":
+          description: List of services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Service"
+    post:
+      operationId: createService
+      tags: [services]
+      summary: Create a new service
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateService"
+      responses:
+        "201":
+          description: Service created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+
+  /services/{id}:
+    put:
+      operationId: updateService
+      tags: [services]
+      summary: Update a service
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateService"
+      responses:
+        "200":
+          description: Service updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+    delete:
+      operationId: deleteService
+      tags: [services]
+      summary: Delete a service
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Service deleted
+
+  /job-types:
+    get:
+      operationId: listJobTypes
+      tags: [job-types]
+      summary: List all job types
+      responses:
+        "200":
+          description: List of job types
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JobType"
+    post:
+      operationId: createJobType
+      tags: [job-types]
+      summary: Create a new job type
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateJobType"
+      responses:
+        "201":
+          description: Job type created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobType"
+
+  /experience-levels:
+    get:
+      operationId: listExperienceLevels
+      tags: [experience-levels]
+      summary: List all experience levels
+      responses:
+        "200":
+          description: List of experience levels
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ExperienceLevel"
+    post:
+      operationId: createExperienceLevel
+      tags: [experience-levels]
+      summary: Create a new experience level
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateExperienceLevel"
+      responses:
+        "201":
+          description: Experience level created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExperienceLevel"
+
+  /experience-levels/{id}:
+    delete:
+      operationId: deleteExperienceLevel
+      tags: [experience-levels]
+      summary: Delete an experience level
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted successfully
+
+  /job-types/{id}:
+    delete:
+      operationId: deleteJobType
+      tags: [job-types]
+      summary: Delete a job type
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted successfully
+
+  /settings:
+    get:
+      operationId: getSettings
+      tags: [settings]
+      summary: Get all site settings
+      responses:
+        "200":
+          description: Site settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteSettings"
+    put:
+      operationId: updateSettings
+      tags: [settings]
+      summary: Update site settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SiteSettings"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteSettings"
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [quotes]
+      summary: Get summary stats (quote count, job applications count)
+      responses:
+        "200":
+          description: Stats summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Stats"
+
+  /portfolio:
+    get:
+      operationId: listPortfolio
+      tags: [portfolio]
+      summary: List active portfolio items
+      responses:
+        "200":
+          description: List of portfolio items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PortfolioItem"
+
+  /portfolio/all:
+    get:
+      operationId: listAllPortfolio
+      tags: [portfolio]
+      summary: List all portfolio items including inactive (admin)
+      responses:
+        "200":
+          description: List of all portfolio items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PortfolioItem"
+
+  /portfolio/{id}:
+    put:
+      operationId: updatePortfolioItem
+      tags: [portfolio]
+      summary: Update a portfolio item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePortfolio"
+      responses:
+        "200":
+          description: Updated portfolio item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioItem"
+    delete:
+      operationId: deletePortfolioItem
+      tags: [portfolio]
+      summary: Delete a portfolio item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted successfully
+
+  /portfolio/{id}/image:
+    put:
+      operationId: replacePortfolioImage
+      tags: [portfolio]
+      summary: Replace the image/video of a portfolio item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Updated portfolio item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioItem"
+
+  /clients:
+    get:
+      operationId: listClients
+      tags: [clients]
+      summary: List active clients
+      responses:
+        "200":
+          description: List of clients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Client"
+
+  /clients/all:
+    get:
+      operationId: listAllClients
+      tags: [clients]
+      summary: List all clients including inactive (admin)
+      responses:
+        "200":
+          description: List of all clients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Client"
+
+  /clients/{id}:
+    put:
+      operationId: updateClient
+      tags: [clients]
+      summary: Update a client
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateClient"
+      responses:
+        "200":
+          description: Updated client
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Client"
+    delete:
+      operationId: deleteClient
+      tags: [clients]
+      summary: Delete a client
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted successfully
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    CreateQuoteRequest:
+      type: object
+      properties:
+        fullName:
+          type: string
+        company:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        serviceType:
+          type: string
+          description: Type of service requested
+        message:
+          type: string
+      required:
+        - fullName
+        - phone
+        - email
+        - serviceType
+        - message
+
+    QuoteRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        company:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        serviceType:
+          type: string
+        message:
+          type: string
+        status:
+          type: string
+          enum: [pending, reviewed, completed]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - fullName
+        - phone
+        - email
+        - serviceType
+        - message
+        - status
+        - createdAt
+
+    UpdateStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    CreateJobApplication:
+      type: object
+      properties:
+        fullName:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        position:
+          type: string
+        experience:
+          type: string
+        coverLetter:
+          type: string
+        cvUrl:
+          type: string
+          nullable: true
+      required:
+        - fullName
+        - phone
+        - email
+        - position
+        - experience
+        - coverLetter
+
+    JobApplication:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        position:
+          type: string
+        experience:
+          type: string
+        coverLetter:
+          type: string
+        cvUrl:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [pending, reviewed, accepted, rejected]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - fullName
+        - phone
+        - email
+        - position
+        - experience
+        - coverLetter
+        - status
+        - createdAt
+
+    Service:
+      type: object
+      properties:
+        id:
+          type: integer
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        descriptionAr:
+          type: string
+        descriptionEn:
+          type: string
+        featuresAr:
+          type: array
+          items:
+            type: string
+        featuresEn:
+          type: array
+          items:
+            type: string
+        category:
+          type: string
+        icon:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+        active:
+          type: boolean
+        sortOrder:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - nameAr
+        - nameEn
+        - descriptionAr
+        - descriptionEn
+        - category
+        - icon
+        - active
+        - sortOrder
+        - createdAt
+
+    CreateService:
+      type: object
+      properties:
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        descriptionAr:
+          type: string
+        descriptionEn:
+          type: string
+        featuresAr:
+          type: array
+          items:
+            type: string
+        featuresEn:
+          type: array
+          items:
+            type: string
+        category:
+          type: string
+        icon:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+        active:
+          type: boolean
+      required:
+        - nameAr
+        - nameEn
+        - descriptionAr
+
+    UpdateService:
+      type: object
+      properties:
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        descriptionAr:
+          type: string
+        descriptionEn:
+          type: string
+        featuresAr:
+          type: array
+          items:
+            type: string
+        featuresEn:
+          type: array
+          items:
+            type: string
+        category:
+          type: string
+        icon:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+        active:
+          type: boolean
+
+    CreateExperienceLevel:
+      type: object
+      properties:
+        nameAr:
+          type: string
+          description: Experience level name in Arabic
+        nameEn:
+          type: string
+          description: Experience level name in English
+      required:
+        - nameAr
+        - nameEn
+
+    ExperienceLevel:
+      type: object
+      properties:
+        id:
+          type: integer
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - nameAr
+        - nameEn
+        - createdAt
+
+    SiteSettings:
+      type: object
+      properties:
+        phone:
+          type: string
+        whatsapp:
+          type: string
+        email:
+          type: string
+        address:
+          type: string
+        addressEn:
+          type: string
+        workingHours:
+          type: string
+        workingHoursEn:
+          type: string
+        twitter:
+          type: string
+        linkedin:
+          type: string
+        instagram:
+          type: string
+        facebook:
+          type: string
+        youtube:
+          type: string
+        snapchat:
+          type: string
+        tiktok:
+          type: string
+        smtp_host:
+          type: string
+        smtp_port:
+          type: string
+        smtp_servername:
+          type: string
+        smtp_user:
+          type: string
+        smtp_pass:
+          type: string
+        ultramsg_instance:
+          type: string
+        ultramsg_token:
+          type: string
+        callmebot_apikey:
+          type: string
+        mapLat:
+          type: string
+        mapLng:
+          type: string
+        crNumber:
+          type: string
+        vatNumber:
+          type: string
+      required:
+        - phone
+        - whatsapp
+        - email
+        - address
+        - workingHours
+
+    CreateJobType:
+      type: object
+      properties:
+        nameAr:
+          type: string
+          description: Job type name in Arabic
+        nameEn:
+          type: string
+          description: Job type name in English
+      required:
+        - nameAr
+        - nameEn
+
+    JobType:
+      type: object
+      properties:
+        id:
+          type: integer
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - nameAr
+        - nameEn
+        - createdAt
+
+    Stats:
+      type: object
+      properties:
+        totalQuotes:
+          type: integer
+        totalApplications:
+          type: integer
+        pendingQuotes:
+          type: integer
+        pendingApplications:
+          type: integer
+      required:
+        - totalQuotes
+        - totalApplications
+        - pendingQuotes
+        - pendingApplications
+
+    UpdatePortfolio:
+      type: object
+      properties:
+        titleAr:
+          type: string
+        titleEn:
+          type: string
+        descriptionAr:
+          type: string
+        category:
+          type: string
+        categoryEn:
+          type: string
+        subcategory:
+          type: string
+        subcategoryEn:
+          type: string
+        mediaType:
+          type: string
+        sortOrder:
+          type: integer
+        active:
+          type: boolean
+
+    PortfolioItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        titleAr:
+          type: string
+        titleEn:
+          type: string
+        descriptionAr:
+          type: string
+        imageUrl:
+          type: string
+        category:
+          type: string
+        categoryEn:
+          type: string
+        subcategory:
+          type: string
+        subcategoryEn:
+          type: string
+        mediaType:
+          type: string
+        sortOrder:
+          type: integer
+        active:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - titleAr
+        - titleEn
+        - descriptionAr
+        - imageUrl
+        - category
+        - categoryEn
+        - subcategory
+        - subcategoryEn
+        - mediaType
+        - sortOrder
+        - active
+        - createdAt
+
+    UpdateClient:
+      type: object
+      properties:
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        website:
+          type: string
+        sortOrder:
+          type: integer
+        active:
+          type: boolean
+
+    Client:
+      type: object
+      properties:
+        id:
+          type: integer
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        logoUrl:
+          type: string
+        website:
+          type: string
+          nullable: true
+        sortOrder:
+          type: integer
+        active:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - nameAr
+        - nameEn
+        - logoUrl
+        - sortOrder
+        - active
+        - createdAt
